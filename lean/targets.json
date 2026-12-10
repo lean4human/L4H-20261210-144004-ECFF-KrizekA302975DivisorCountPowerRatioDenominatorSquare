@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-144004-ECFF-KrizekA302975DivisorCountPowerRatioDenominatorSquare",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, the reduced denominator $D(n)$ is a perfect square. Equivalently, there exists a positive integer $r$ such that $D(n)=r^2$.",
+          "title": "Krizek’s OEIS A302975 conjecture on square denominators of divisor-count power ratios",
+          "value": "The conjecture gives a uniform arithmetic restriction on the reduced denominator of the power ratio formed from an integer and its divisor count."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，既约分母 $D(n)$ 都是完全平方数。等价地，存在正整数 $r$ 使得 $D(n)=r^2$。",
+          "title": "Krizek 的 OEIS A302975 猜想：约数个数幂比的既约分母是平方数",
+          "value": "该猜想刻画了正整数及其约数个数构成的幂之比在约分后，其分母对所有正整数指标都满足的平方性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaroslav Krizek"
+        ],
+        "locator": "A302975, COMMENTS (%C), “Conjecture: all terms are squares.” NAME (%N) gives the ratio, the preceding comment defines the divisor count, OFFSET starts at 1, and EXAMPLE displays the reduced fraction at index 6.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring problem archive attributes the conjecture to Jaroslav Krizek in 2018. The fixed TrureTuring theorem krizek_a302975 proves the square-denominator assertion for every positive index using the same divisor count and reduced rational denominator.",
+        "revision": "cc8d215add94cd90840112f0a7f62426b3505f39",
+        "sha256": "98bb05cf2bd415c6d2f071093f7b7289b697b76bb6949a5fc903e8f319e31018"
+      },
+      "state": "preparing",
+      "target_digest": "1042d4be7d3d81fc7df65fc2c774ae5e3ac80d37279356eeb9c7e6a3ccc743eb"
+    }
+  }
 }
