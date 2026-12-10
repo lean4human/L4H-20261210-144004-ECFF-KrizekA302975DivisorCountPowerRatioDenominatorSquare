@@ -24,6 +24,30 @@
           "value": "该猜想刻画了正整数及其约数个数构成的幂之比在约分后，其分母对所有正整数指标都满足的平方性质。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at 1 and D(1) = 1. The source gives D(6) = 81 from the reduced fraction 256/81. Lean guards the claim with 1 ≤ n.",
+        "correspondence": {
+          "conclusion": "For each admissible n the reduced denominator is an IsSquare natural. Its positive value forces any natural square witness to be positive, as in the README.",
+          "correspondence": "The decoded English and Chinese statements quantify over the same n, define the same rational quotient and assert the same square condition. Their exact English strings appear in the frozen source.",
+          "definitions": "The divisor count is (Nat.divisors n).card. The numerator is that count to the power n, the denominator base is n raised to the count, and Rat.den takes the reduced denominator of their rational quotient.",
+          "hypotheses": "The first OEIS index is 1. Lean represents each positive integer by a natural n satisfying 1 ≤ n, which also gives a nonzero divisor for the rational division.",
+          "reviewer": "site-review-PH1SnFITrBsgvDTfNP1te6BbmBLBJl9YNxJs6Yi2DEQ",
+          "scope": "The target registers the original A302975 square conjecture over all positive indices. The original page presents three further assertions about the sequence. The fixed TrureTuring theorem proves the square conjecture over its full range.",
+          "source_statement": "The conjecture says “Conjecture: all terms are squares.” The sequence definition, offset, divisor-count comment and reduction example supply the meaning of its terms."
+        },
+        "dependencies": "The frozen target uses the three listed Mathlib imports and has a standalone proposition. The solution wrapper imports the frozen Target and the fixed TrureTuring theorem module.",
+        "domains": "The index and divisor count are positive integers, represented by natural numbers on the target domain. The quotient lives in ℚ, and its canonical denominator is a positive natural.",
+        "evidence": {
+          "audit_sha256": "402af0f63e420fef0136ce55b1a34cc96d1891362e1f51c47cb144b6b46b237b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "01e9f18b3f044cdae27baac0aed9d27419635ee893cc00180f74f5d7dd48aab4"
+        },
+        "nonvacuity": "The index condition holds at 1 and at 6. Positive bases give a nonzero divisor in the rational quotient, and the reduced denominator is positive at every admissible index.",
+        "preparer": "site-publication-cc8d215add94cd90840112f0a7f62426b3505f39",
+        "reviewer": "site-review-PH1SnFITrBsgvDTfNP1te6BbmBLBJl9YNxJs6Yi2DEQ",
+        "source_sha256": "98bb05cf2bd415c6d2f071093f7b7289b697b76bb6949a5fc903e8f319e31018",
+        "target_digest": "1042d4be7d3d81fc7df65fc2c774ae5e3ac80d37279356eeb9c7e6a3ccc743eb"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "cc8d215add94cd90840112f0a7f62426b3505f39",
         "sha256": "98bb05cf2bd415c6d2f071093f7b7289b697b76bb6949a5fc903e8f319e31018"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1042d4be7d3d81fc7df65fc2c774ae5e3ac80d37279356eeb9c7e6a3ccc743eb"
     }
   }
