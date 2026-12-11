@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index 1 satisfies the antecedent and has D(1) = 1. Index 0 lies outside the positive-index statement.",
+      "clause": "positive-index",
+      "conclusion": "For each allowed n, the result is IsSquare of the reduced denominator at that same n.",
+      "definitions": "The OEIS offset gives first index 1. Restricting natural indices to 1 ≤ n represents exactly the positive integers.",
+      "dependencies": "The binder and inequality use ordinary Mathlib natural-number types and order. The proposition has no external proof dependency.",
+      "hypotheses": "The single antecedent 1 ≤ n includes every allowed sequence index and supplies the positivity used by the rational definition.",
+      "nonvacuity": "The antecedent holds at n = 1 and n = 6, so the universal implication has genuine instances.",
+      "quantifiers": "The phrase “for every positive integer” binds n universally. Lean ranges over natural n and requires 1 ≤ n.",
+      "scope_and_credit": "The universal scope comes from “all terms” in the Krizek OEIS conjecture together with the offset at raw HTML line 184.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the divisor set is {1} and its cardinality is 1. At n = 6 the four divisors are 1, 2, 3, and 6.",
+      "clause": "positive-divisor-count",
+      "conclusion": "The count becomes the numerator base after a cast to ℚ and the denominator exponent as a natural number.",
+      "definitions": "Nat.divisors n is the finite set of positive divisors of positive n. Its card is the count called τ(n) in the source.",
+      "dependencies": "Nat.divisors and Finset.card supply the count through the frozen Mathlib imports.",
+      "hypotheses": "Positive n is the same domain used by the target. The divisor-count definition adds no coprimality or primality assumption.",
+      "nonvacuity": "For every positive n, 1 divides n and belongs to the divisor set, so the count is positive.",
+      "quantifiers": "The divisor-count definition applies to each positive n chosen by the outer universal quantifier.",
+      "scope_and_credit": "A302975 COMMENTS, raw HTML line 200, defines τ by reference to OEIS A000005. The archive records the same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the ratio is 1. The source example at n = 6 reduces 4^6/6^4 to 256/81, so D(6) = 81.",
+      "clause": "reduced-denominator",
+      "conclusion": "Rat.den returns the positive denominator after reduction, exactly the term named D(n) in the README.",
+      "definitions": "The Lean body forms τ(n)^n divided by n^τ(n) in ℚ and takes Rat.den of the resulting rational.",
+      "dependencies": "The casts and powers form a rational quotient. Mathlib Rat.den provides its canonical natural denominator.",
+      "hypotheses": "For 1 ≤ n the rational base n is positive, so n raised to the divisor count is nonzero and rational division is defined in the source sense.",
+      "nonvacuity": "Each allowed n defines a rational with a positive reduced denominator. The example at n = 6 shows cancellation changes its value.",
+      "quantifiers": "There is one canonically reduced denominator D(n) for each positive index n in the statement.",
+      "scope_and_credit": "The orientation comes from A302975 NAME, raw HTML line 131, and its reduction convention from EXAMPLE, line 263.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the witness is 1, and the source example at n = 6 has witness 9 because its denominator is 81.",
+      "clause": "square-witness",
+      "conclusion": "The target asserts the positive square property for D(n) at every allowed n, matching the conjecture in its proof direction.",
+      "definitions": "On natural numbers IsSquare expresses equality with a product r * r, which is the square r^2 in the frozen manuscript.",
+      "dependencies": "The target uses Mathlib IsSquare and Rat.den. The later solution wrapper imports the separate fixed TrureTuring theorem.",
+      "hypotheses": "Rat.den is positive, so any natural witness satisfying D(n) = r * r has r > 0. The manuscript may require a positive witness.",
+      "nonvacuity": "The admissible instances D(1) = 1 and D(6) = 81 illustrate the existential obligation and the positivity of its witnesses.",
+      "quantifiers": "Each universally quantified n has its own existential square witness r under IsSquare. The witness can depend on n.",
+      "scope_and_credit": "The conjecture is at A302975 COMMENTS, raw HTML line 202. The known proof is the fixed TrureTuring declaration at lines 198–222.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01e9f18b3f044cdae27baac0aed9d27419635ee893cc00180f74f5d7dd48aab4",
+  "repository": "lean4human/L4H-20261210-144004-ECFF-KrizekA302975DivisorCountPowerRatioDenominatorSquare",
+  "reviewer_operation": "site-review-PH1SnFITrBsgvDTfNP1te6BbmBLBJl9YNxJs6Yi2DEQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the original OEIS conjecture using its positive index range, divisor count, reduced rational denominator and existential square witness. The OEIS NAME, OFFSET, COMMENTS and EXAMPLE jointly give each of those obligations. The two translations and frozen Lean cover the same four clauses. The original entry also gives three separate sequence assertions at raw HTML lines 204, 245 and 247.",
+  "source_digest": "98bb05cf2bd415c6d2f071093f7b7289b697b76bb6949a5fc903e8f319e31018",
+  "target_id": "proposition"
+}

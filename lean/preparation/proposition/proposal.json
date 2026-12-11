@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, the reduced denominator $D(n)$ is a perfect square.",
+      "id": "positive-index",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → IsSquare (KrizekA302975.D n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $\\tau(n)$ count the positive divisors of $n$.",
+      "id": "positive-divisor-count",
+      "lean_fragment": "def KrizekA302975.D (n : ℕ) : ℕ :=\n  (((Nat.divisors n).card : ℚ) ^ n /\n    (n : ℚ) ^ (Nat.divisors n).card).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D(n)$ be the positive denominator of $\\tau(n)^n/n^{\\tau(n)}$ when written in lowest terms.",
+      "id": "reduced-denominator",
+      "lean_fragment": "def KrizekA302975.D (n : ℕ) : ℕ :=\n  (((Nat.divisors n).card : ℚ) ^ n /\n    (n : ℚ) ^ (Nat.divisors n).card).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, there exists a positive integer $r$ such that $D(n)=r^2$.",
+      "id": "square-witness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → IsSquare (KrizekA302975.D n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cc8d215add94cd90840112f0a7f62426b3505f39",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target formalizes the full positive-index conjecture using a divisor count, rational division and a natural square predicate. The fixed TrureTuring theorem proves that same proposition.",
+      "credit": "OEIS A302975 credits the entry dated 16 April 2018 to Jaroslav Krizek, and its conjecture is attributed to him by the fixed TrureTuring archive. The later formal proof is credited to TrureTuring contributors.",
+      "motivation": "The rational power ratio formed from an index and its divisor count has a canonically reduced denominator. The conjecture asks whether every such denominator is a square.",
+      "statement": "For every positive integer $n$, the reduced denominator $D(n)$ is a perfect square. Equivalently, there exists a positive integer $r$ such that $D(n)=r^2$.",
+      "title": "Krizek’s OEIS A302975 conjecture on square denominators of divisor-count power ratios"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标以正约数个数、有理数除法和自然数平方谓词给出完整的正整数范围。固定的 TrureTuring 定理证明了同一命题。",
+      "credit": "OEIS A302975 将日期为 2018 年 4 月 16 日的条目署名给 Jaroslav Krizek，固定的 TrureTuring 档案将猜想归于他。后续形式化证明归于 TrureTuring 贡献者。",
+      "motivation": "正整数与其约数个数构成的幂之比有唯一的既约正分母。猜想询问每个正整数指标处的这个分母是否为平方数。",
+      "statement": "对每个正整数 $n$，既约分母 $D(n)$ 都是完全平方数。等价地，存在正整数 $r$ 使得 $D(n)=r^2$。",
+      "title": "Krizek 的 OEIS A302975 猜想：约数个数幂比的既约分母是平方数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-144004-ECFF-KrizekA302975DivisorCountPowerRatioDenominatorSquare",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at 1 and D(1) = 1. The source gives D(6) = 81 from the reduced fraction 256/81. Lean guards the claim with 1 ≤ n.",
+    "correspondence": {
+      "conclusion": "For each admissible n the reduced denominator is an IsSquare natural. Its positive value forces any natural square witness to be positive, as in the README.",
+      "correspondence": "The decoded English and Chinese statements quantify over the same n, define the same rational quotient and assert the same square condition. Their exact English strings appear in the frozen source.",
+      "definitions": "The divisor count is (Nat.divisors n).card. The numerator is that count to the power n, the denominator base is n raised to the count, and Rat.den takes the reduced denominator of their rational quotient.",
+      "hypotheses": "The first OEIS index is 1. Lean represents each positive integer by a natural n satisfying 1 ≤ n, which also gives a nonzero divisor for the rational division.",
+      "reviewer": "site-review-PH1SnFITrBsgvDTfNP1te6BbmBLBJl9YNxJs6Yi2DEQ",
+      "scope": "The target registers the original A302975 square conjecture over all positive indices. The original page presents three further assertions about the sequence. The fixed TrureTuring theorem proves the square conjecture over its full range.",
+      "source_statement": "The conjecture says “Conjecture: all terms are squares.” The sequence definition, offset, divisor-count comment and reduction example supply the meaning of its terms."
+    },
+    "dependencies": "The frozen target uses the three listed Mathlib imports and has a standalone proposition. The solution wrapper imports the frozen Target and the fixed TrureTuring theorem module.",
+    "domains": "The index and divisor count are positive integers, represented by natural numbers on the target domain. The quotient lives in ℚ, and its canonical denominator is a positive natural.",
+    "nonvacuity": "The index condition holds at 1 and at 6. Positive bases give a nonzero divisor in the rational quotient, and the reduced denominator is positive at every admissible index.",
+    "preparer": "site-publication-cc8d215add94cd90840112f0a7f62426b3505f39",
+    "reviewer": "site-review-PH1SnFITrBsgvDTfNP1te6BbmBLBJl9YNxJs6Yi2DEQ",
+    "source_sha256": "98bb05cf2bd415c6d2f071093f7b7289b697b76bb6949a5fc903e8f319e31018",
+    "target_digest": "1042d4be7d3d81fc7df65fc2c774ae5e3ac80d37279356eeb9c7e6a3ccc743eb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "A302975, COMMENTS (%C), “Conjecture: all terms are squares.” NAME (%N) gives the ratio, the preceding comment defines the divisor count, OFFSET starts at 1, and EXAMPLE displays the reduced fraction at index 6.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring problem archive attributes the conjecture to Jaroslav Krizek in 2018. The fixed TrureTuring theorem krizek_a302975 proves the square-denominator assertion for every positive index using the same divisor count and reduced rational denominator.",
+    "revision": "cc8d215add94cd90840112f0a7f62426b3505f39",
+    "sha256": "98bb05cf2bd415c6d2f071093f7b7289b697b76bb6949a5fc903e8f319e31018"
+  },
+  "source_digest": "98bb05cf2bd415c6d2f071093f7b7289b697b76bb6949a5fc903e8f319e31018",
+  "sources": {
+    "README.md": {
+      "sha256": "98bb05cf2bd415c6d2f071093f7b7289b697b76bb6949a5fc903e8f319e31018"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Cast.Field\nimport Mathlib.Algebra.Order.Ring.Pow\nimport Mathlib.NumberTheory.ArithmeticFunction.Misc\n\n/-- The reduced denominator of the OEIS A302975 ratio. -/\ndef KrizekA302975.D (n : ℕ) : ℕ :=\n  (((Nat.divisors n).card : ℚ) ^ n /\n    (n : ℚ) ^ (Nat.divisors n).card).den\n\n/-- Every term of OEIS A302975 is a square. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → IsSquare (KrizekA302975.D n)\n",
+    "state": "preparing",
+    "target_digest": "1042d4be7d3d81fc7df65fc2c774ae5e3ac80d37279356eeb9c7e6a3ccc743eb"
+  },
+  "target_id": "proposition"
+}
